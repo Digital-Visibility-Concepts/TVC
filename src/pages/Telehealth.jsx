@@ -13,7 +13,7 @@ export default function Telehealth(){
   return(<main style={{fontFamily:"'Jost',sans-serif",background:"#FDFAF6",cursor:"none"}}>
     <SEO
   title="Telehealth Psychiatry"
-  description="Secure, HIPAA-compliant telehealth psychiatry for patients statewide in California: evaluations, medication management and follow-up visits."
+  description="See an online psychiatrist anywhere in California. Secure video visits with Dr. Gill or Dr. Gondara for evaluations, medication management and follow-ups."
   path="/telehealth"
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><WhatWeTreat/><HowWorks/><CASection/><WhyCover/><FAQSec/><CTA/></main>);
