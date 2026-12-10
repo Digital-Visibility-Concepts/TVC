@@ -1,34 +1,50 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force non-www in ONE redirect. A page path without a slash gets its trailing slash in the same hop
-  # (the final address is https + no www + trailing slash), so www/about does not need a second redirect.
-  RewriteCond %{HTTP_HOST} ^www\.trivalleyclinic\.com$ [NC]
-  RewriteRule ^([^.]*[^/.])$ https://trivalleyclinic.com/$1/ [L,R=301]
-  RewriteCond %{HTTP_HOST} ^www\.trivalleyclinic\.com$ [NC]
-  RewriteRule ^(.*)$ https://trivalleyclinic.com/$1 [L,R=301]
+  # 1. Homepage copies (/home, /index, /index.html, /index.php) -> homepage in ONE hop,
+  #    from http, https, www or non-www. THE_REQUEST = the address the visitor typed,
+  #    so Apache's own internal /index.html lookup for "/" can never loop.
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/(home|index|index\.html|index\.php)/?(\?\S*)?\s [NC]
+  RewriteRule ^ https://trivalleyclinic.com/ [R=301,L]
 
-  # /home was never a page: send it to the homepage (permanent)
-  RewriteRule ^home/?$ https://trivalleyclinic.com/ [R=301,L]
+  # 2. Page copies like /about/index.html -> /about/ in ONE hop (not for /blog or /wordpress)
+  RewriteCond %{REQUEST_URI} !^/(blog|wordpress)(/|$) [NC]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/(\S*/)index\.(html|php)(\?\S*)?\s [NC]
+  RewriteRule ^ https://trivalleyclinic.com/%1 [R=301,L]
 
-  # Old / planned URLs -> the real pages (permanent). Absolute https like the www rule above.
+  # 3. Old / planned URLs -> the real pages in ONE hop, from any http/www variant
   RewriteRule ^psychiatry/?$ https://trivalleyclinic.com/psychiatric/ [R=301,L]
   RewriteRule ^weight-loss/?$ https://trivalleyclinic.com/medical-weight-loss/ [R=301,L]
   RewriteRule ^tms-therapy/?$ https://trivalleyclinic.com/tms/ [R=301,L]
 
-  # Let WordPress handle /blog and /wordpress
+  # 4. http:// or www. -> https://trivalleyclinic.com in ONE hop.
+  #    A page path without a slash gets its trailing slash in the same hop.
+  #    SSL certificate checks (/.well-known/) are left alone so AutoSSL keeps renewing.
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteRule ^([^.]*[^/.])$ https://trivalleyclinic.com/$1/ [R=301,L]
+
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteRule ^(.*)$ https://trivalleyclinic.com/$1 [R=301,L]
+
+  # 5. Let WordPress handle /blog and /wordpress
   RewriteCond %{REQUEST_URI} ^/blog [NC]
   RewriteRule ^ - [L]
 
   RewriteCond %{REQUEST_URI} ^/wordpress [NC]
   RewriteRule ^ - [L]
 
+  # 6. React pages
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ /index.html [L]
 </IfModule>
+
 # php -- BEGIN cPanel-generated handler, do not edit
-# Set the "ea-php82" package as the default "PHP" programming language.
+# Set the “ea-php82” package as the default “PHP” programming language.
 <IfModule mime_module>
   AddHandler application/x-httpd-ea-php82 .php .php8 .phtml
 </IfModule>
