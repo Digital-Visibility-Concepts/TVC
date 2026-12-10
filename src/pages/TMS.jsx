@@ -65,8 +65,10 @@ function Cursor(){const[en,setEn]=useState(false);const d=useRef(null),r=useRef(
 export default function TMS(){
   return(<main style={{fontFamily:"'Jost',sans-serif",background:"#FDFAF6",cursor:"none",overflowX:"hidden"}}>
     <SEO
-  title="TMS Therapy"
-  description="TMS therapy in Fremont, CA: an FDA-cleared, non-invasive treatment for depression when medication alone has not been enough. Call (510) 598-4921."
+  title="TMS Therapy in Fremont, CA | NeuroStar TMS for Depression"
+  appendSiteName={false}
+  description="FDA-cleared NeuroStar TMS therapy in Fremont, CA for treatment-resistant depression. Drug-free, no downtime, and we handle insurance approval. Book today."
+  keywords="TMS therapy, TMS therapy Fremont, TMS therapy near me, NeuroStar TMS, TMS therapy for depression, treatment resistant depression"
   path="/tms"
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><WhatIsTMS/><HowWorks/><QuestionnaireSec/><ConsultSec/><FAQSec/><CTA/></main>);

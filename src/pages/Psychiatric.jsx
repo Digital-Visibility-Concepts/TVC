@@ -96,7 +96,7 @@ function Cursor(){const[en,setEn]=useState(false);const d=useRef(null),r=useRef(
 export default function Psychiatric(){
   return(<main style={{fontFamily:"'Jost',sans-serif",background:"#FDFAF6",cursor:"none",overflowX:"hidden"}}>
     <SEO
-  title="Psychiatry Services"
+  title="Psychiatry Services in Fremont, CA"
   description="Psychiatric care in Fremont, CA: evaluations, medication management and telehealth for anxiety, depression, ADHD, PTSD, bipolar disorder and more."
   path="/psychiatric"
 />

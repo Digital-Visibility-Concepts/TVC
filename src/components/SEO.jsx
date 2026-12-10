@@ -19,17 +19,20 @@ export default function SEO({
   type = 'website',
   noindex = false,
   schema = null,
+  keywords = null,
+  appendSiteName = true,
 }) {
   // The server answers every page at its trailing-slash URL (directory index),
   // so the canonical must be that exact URL, not the 301-redirecting no-slash one.
   const url = `${SITE.url}${path === '/' ? '' : path.replace(/\/+$/, '')}/`;
-  const fullTitle = path === '/' ? title : `${title} | ${SITE.name}`;
+  const fullTitle = path === '/' || !appendSiteName ? title : `${title} | ${SITE.name}`;
 
   return (
     <Helmet>
       {/* Primary */}
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={url} />
 
       {/* Unlisted pages (e.g. /patient-information) must not be indexed */}
