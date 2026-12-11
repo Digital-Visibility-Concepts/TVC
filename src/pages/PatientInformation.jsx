@@ -286,7 +286,6 @@ export default function PatientInformation() {
         title="Patient Information"
         description="Detailed patient information for Tri-Valley Clinic — services, insurance, pricing, and office details."
         path="/patient-information"
-        noindex
       />
 
       <Hero />

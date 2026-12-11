@@ -3,6 +3,54 @@ import DoctorAvatars from "../components/DoctorAvatars";
 import { useEffect, useRef, useState } from "react";
 import SEO from '../components/SEO';
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://trivalleyclinic.com/iv-hydration/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is IV hydration therapy safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, when administered by trained clinical staff under physician supervision. At Tri-Valley Clinic, all IV formulas are overseen by our licensed physicians and administered in a medical setting with appropriate monitoring."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often can I get IV therapy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This depends on your health goals and formula. Most wellness patients receive IV therapy every 2–4 weeks. Our clinical staff can recommend a schedule based on your specific needs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does insurance cover IV hydration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IV hydration therapy is typically a self-pay wellness service and is not covered by most insurance plans. Cherry Financing is available to help spread the cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there any side effects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Side effects are rare and minor — occasional mild bruising at the insertion site. Most patients experience no discomfort during the session itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get IV therapy if I'm on medications?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A health history review is completed before every session. Please disclose all medications during your booking so our staff can confirm your formula is appropriate."
+      }
+    }
+  ]
+};
+
 const P = { hero: "/assets/emptytabel.jpg", drGill: "/assets/Gill_Japsharan.jpg", inside: "/assets/inside clinic1.jpg", interior: "/assets/inetrioir clinic.jpg", office: "/assets/office.jpg" };
 
 function useReveal(t = 0.12) {
@@ -145,10 +193,13 @@ export default function IVHydration() {
   return (
     <main style={{ fontFamily: "'Jost', sans-serif", background: "#FDFAF6", cursor: "none" }}>
       <SEO
-        title="IV Hydration Therapy"
-        description="Physician-supervised IV therapy in Fremont, CA. Energy, immunity, recovery and glutathione drip formulas at Tri-Valley Clinic. Call (510) 598-4921."
+        title="IV Hydration Therapy in Fremont, CA | Tri-Valley Clinic"
+        appendSiteName={false}
+        description="IV hydration therapy in Fremont, CA with doctor oversight. Custom IV drips for dehydration, hangovers, migraines and muscle recovery. Call (510) 598-4921."
+        keywords="IV hydration therapy Fremont, IV hydration near me, IV therapy Fremont CA, IV drip near me, dehydration IV, hangover IV near me, muscle recovery IV, glutathione IV drip"
         path="/iv-hydration"
-      />
+        schema={FAQ_SCHEMA}
+/>
       <style>{CSS}</style>
       <Cursor />
       <Hero />

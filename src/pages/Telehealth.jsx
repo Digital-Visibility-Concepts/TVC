@@ -4,6 +4,71 @@ import DoctorAvatars from "../components/DoctorAvatars";
 import { useEffect, useRef, useState } from "react";
 import SEO from '../components/SEO';
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://trivalleyclinic.com/telehealth/#faq",
+  "url": "https://trivalleyclinic.com/telehealth/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I be seen if I'm new to psychiatry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We provide full psychiatric evaluations for both new and existing patients."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if telehealth isn't right for me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your provider will determine the best fit and discuss other options if needed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How soon can I be seen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appointment availability varies, but telehealth visits are offered across California as scheduling allows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after my first visit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your provider will create a treatment plan, which may include follow-ups or ongoing care."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I switch between telehealth and in-person visits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In many cases, patients can move between virtual and in-person care."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is telehealth private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sessions are confidential. We recommend a private space for your visit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need special technology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A phone, tablet, or computer with internet access is all you need."
+      }
+    }
+  ]
+};
+
 const P={drGill:"/assets/dr-gill-outdoor.jpg",drGillIn:"/assets/dr J gill-inside.jpg",consult1:"/assets/indoor1.jpg"              /* ✅ clean clinic interior */,consult2:"/assets/both-doctors-clinic.jpg"  /* ✅ both doctors in clinic */,inside:"/assets/inside clinic1.jpg"};
 function useReveal(t=0.12){const ref=useRef(null);const[v,sv]=useState(false);useEffect(()=>{const el=ref.current;if(!el)return;const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){sv(true);o.unobserve(el);}},{threshold:t,rootMargin:"0px 0px -60px 0px"});o.observe(el);return()=>o.disconnect();},[t]);return[ref,v];}
 /* ⚠ z-9998/9999 is the top of the site. Nothing may render above it
@@ -12,9 +77,12 @@ function Cursor(){const[en,setEn]=useState(false);const d=useRef(null),r=useRef(
 export default function Telehealth(){
   return(<main style={{fontFamily:"'Jost',sans-serif",background:"#FDFAF6",cursor:"none"}}>
     <SEO
-  title="Telehealth Psychiatry"
-  description="See an online psychiatrist anywhere in California. Secure video visits with Dr. Gill or Dr. Gondara for evaluations, medication management and follow-ups."
+  title="Telehealth Psychiatry in California | Tri-Valley Clinic"
+  appendSiteName={false}
+  description="Telehealth psychiatry across California for anxiety, depression, ADHD, bipolar and PTSD. Video visits with Dr. Gill or Dr. Gondara. Insurance accepted."
+  keywords="telehealth psychiatry, telehealth psychiatrist, telehealth psychiatrist California, telepsychiatry, online ADHD psychiatrist, online psychiatrist for anxiety"
   path="/telehealth"
+  schema={FAQ_SCHEMA}
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><WhatWeTreat/><HowWorks/><CASection/><WhyCover/><FAQSec/><CTA/></main>);
 }

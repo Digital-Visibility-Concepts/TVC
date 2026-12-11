@@ -5,6 +5,63 @@ import DoctorAvatars from "../components/DoctorAvatars";
 import SEO from '../components/SEO';
 import PatientReviews from "../components/PatientReviews";
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://trivalleyclinic.com/psychiatric/#faq",
+  "url": "https://trivalleyclinic.com/psychiatric/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need a referral to see Dr. Japsharan Gill or Dr. Shabeg Gondara?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most insurance plans do not require a referral for psychiatric care. When you call to verify your insurance, our staff will confirm whether your plan requires one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is the first psychiatric evaluation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Initial evaluations are typically 45–60 minutes. This longer appointment allows for a thorough assessment before any treatment decisions are made."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I definitely be prescribed medication?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not necessarily. Our physicians evaluate each patient individually. Medication management is only recommended when clinically appropriate for your specific situation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you treat children or teenagers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tri-Valley Clinic currently specializes in adult psychiatry (18+). For minors, we recommend contacting a child and adolescent psychiatrist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my condition isn't listed on this page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call us — we treat many conditions beyond the ones listed here. Dr. Japsharan Gill or Dr. Shabeg Gondara will discuss your specific needs during your consultation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a crisis resource if I need immediate help?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you are experiencing a mental health emergency or considering self-harm or suicide, call 911 for emergency assistance. You can also visit SAMHSA's Suicidal Behavior Resources at samhsa.gov."
+      }
+    }
+  ]
+};
+
 const CONDITIONS=[
   {id:"anxiety",label:"Anxiety Disorders",sub:"GAD · Social · Panic",
     desc:`Anxiety disorders are common mental health conditions that can cause ongoing feelings of worry, fear, or unease, even when there is no immediate danger present. These feelings may occur occasionally or become more persistent over time.
@@ -98,6 +155,7 @@ export default function Psychiatric(){
     <SEO
   title="Psychiatry Services in Fremont, CA"
   description="Psychiatric care in Fremont, CA: evaluations, medication management and telehealth for anxiety, depression, ADHD, PTSD, bipolar disorder and more."
+  schema={FAQ_SCHEMA}
   path="/psychiatric"
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><CondSection/><ProcessSection/><DrSection/><PatientReviews variant="compact" /><FAQSection/><CTA/></main>);

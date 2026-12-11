@@ -98,10 +98,12 @@ export default function About() {
     <main style={{ fontFamily: "'Jost', sans-serif", background: "#FDFAF6", cursor: "none" }}
       className="overflow-x-hidden">
       <SEO
-        title="About Us"
-        description="Meet Dr. Japsharan Gill and Dr. Shabeg Gondara, the psychiatrists at Tri-Valley Clinic in Fremont, CA. Personalized psychiatric and wellness care."
+        title="About Tri-Valley Clinic | Fremont, CA Doctors & Psychiatry"
+        appendSiteName={false}
+        description="Meet Dr. Japsharan Gill, MD and Dr. Shabeg Gondara, MD, the physicians behind Tri-Valley Clinic in Fremont, CA. 15+ years of care. Accepting new patients."
+        keywords="Tri-Valley Clinic, Tri-Valley Clinic Fremont, Dr. Japsharan Gill, Dr. Shabeg Gondara, doctors in Fremont CA, Fremont psychiatrists, physician-led clinic Fremont"
         path="/about"
-      />
+/>
       <style>{CSS}</style>
       <Cursor />
       <HeroSection />

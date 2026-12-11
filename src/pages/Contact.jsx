@@ -26,8 +26,10 @@ function trackContactSent() {
 export default function Contact(){
   return(<main style={{fontFamily:"'Jost',sans-serif",background:"#FDFAF6",overflowX:"hidden",cursor:"none"}}>
     <SEO
-  title="Contact Us"
-  description="Call (510) 598-4921 or send a message to Tri-Valley Clinic at 680 Mowry Ave, Fremont, CA. Open Monday to Friday, 9:30 AM to 5:30 PM."
+  title="Contact Tri-Valley Clinic | Book Appointment | Fremont, CA"
+  appendSiteName={false}
+  description="Call (510) 598-4921 to book a psychiatry visit at Tri-Valley Clinic, 680 Mowry Ave, Fremont, CA. Next-day appointments, free insurance check & telehealth."
+  keywords="tri-valley clinic, tri-valley clinic fremont, contact tri-valley clinic, book psychiatrist appointment, psychiatry appointment fremont ca, tri-valley clinic phone number"
   path="/contact"
 />
 <style>{CSS}</style><Cursor/><Hero/><Marquee/><MainSection/><PhotoRow/><MapSection/><FAQ/><CTA/></main>);

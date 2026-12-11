@@ -6,6 +6,46 @@ import { useEffect, useRef, useState } from "react";
 import SEO from '../components/SEO';
 import PatientReviews from "../components/PatientReviews";
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://trivalleyclinic.com/medical-weight-loss/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much weight can I expect to lose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Results vary based on individual factors including starting weight, adherence, and overall health. Our program is designed to support meaningful, sustained progress — not a quick fix. Your provider will give you a realistic picture of what to expect at your consultation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does insurance cover this program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GLP-1 medications used in our program are compounded and are not covered by insurance. We can review all costs with you during your consultation. Cherry financing is available for this service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the side effects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most common side effects of GLP-1 medications are gastrointestinal, including nausea, reduced appetite, and occasional mild digestive discomfort. These effects are typically most noticeable when starting or increasing the dose and tend to improve over time. Your provider will discuss what to expect and how to manage symptoms at each stage of your treatment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should I choose Tri-Valley Clinic for this program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our GLP-1 program is offered within a licensed medical practice — not a med spa or online service. Every patient is seen by a physician, not a non-physician provider. We provide in-person care, structured monitoring, and the ability to coordinate treatment alongside any psychiatric or other health needs you may have."
+      }
+    }
+  ]
+};
+
 const P={hero:"/assets/weightloss-bg.jpg",drGill:"/assets/dr-gill-white.jpg",drGillIn:"/assets/dr J gill-inside.jpg",interior:"/assets/inetrioir clinic.jpg",inside:"/assets/inside clinic1.jpg",table:"/assets/emptytabel.jpg"};
 
 function useReveal(t=0.12){const ref=useRef(null);const[v,sv]=useState(false);useEffect(()=>{const el=ref.current;if(!el)return;const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){sv(true);o.unobserve(el);}},{threshold:t,rootMargin:"0px 0px -60px 0px"});o.observe(el);return()=>o.disconnect();},[t]);return[ref,v];}
@@ -28,8 +68,10 @@ export default function WeightLoss(){
   return(<main style={{fontFamily:"'Jost',sans-serif",background:"#FDFAF6",cursor:"none",overflowX:"hidden"}}>
        <SEO
   title="Medical Weight Loss Program Fremont, CA"
-  description="Physician-led medical weight loss in Fremont, CA, with clinical monitoring and GLP-1 options (semaglutide, tirzepatide). Free consultation."
+  description="Fremont weight loss clinic offering doctor-led GLP-1 injections, semaglutide and tirzepatide, with regular check-ins and dose adjustments. Free consultation."
+  keywords="weight loss clinic Fremont, GLP-1 weight loss, weight loss injections, GLP-1 weight loss clinic, doctor supervised weight loss, semaglutide injections Fremont"
   path="/medical-weight-loss"
+  schema={FAQ_SCHEMA}
 />
 <style>{CSS}</style><Cursor/><Hero/><Marquee/><WhatSetsApartSection/><HowProgramWorks/><OurProgram/><EligibilitySection/><WhatAreGLP1s/><PatientReviews variant="compact" /><LeadCaptureSection/><FAQSection/><CTA/></main>);
 }

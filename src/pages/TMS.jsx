@@ -4,6 +4,69 @@ import DoctorAvatars from "../components/DoctorAvatars";
 import { useEffect, useRef, useState } from "react";
 import SEO from '../components/SEO';
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the questionnaire on this page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the NeuroStar PHQ-10 Patient Survey — a short set of questions about mood and daily functioning, hosted by Neuronetics, the maker of the NeuroStar system. It helps our team understand where you are before your consultation. Your responses go directly to Neuronetics under their own privacy authorisation and are not collected by this website. After you submit, our team will follow up to discuss your results and next steps. The survey is a screening tool, not a diagnosis — whether TMS is appropriate for you is determined by your provider during a clinical evaluation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does TMS hurt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most patients describe the sensation as a light tapping or clicking on the scalp. It is generally well tolerated, though mild discomfort or sensitivity may occur during the first few sessions. This usually improves as you adjust to treatment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I continue taking my medications during TMS therapy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Most patients continue their current psychiatric medications during TMS treatment. Your provider will review your medications during your evaluation and make recommendations based on your individual care plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will insurance cover TMS therapy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If TMS is recommended, our team will submit a prior authorization request to your insurance provider. Approval is required before treatment begins, and timing varies depending on your plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to start treatment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After your evaluation, treatment begins once insurance authorization is approved. The timeline varies depending on your insurance provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When will I start to feel results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many patients begin noticing improvements within the first few weeks of treatment, though response varies from person to person."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens after I finish treatment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some patients maintain their improvement after the initial course, while others may benefit from maintenance sessions depending on their response and clinical recommendations. Maintenance treatment requires a new prior authorization from your insurance provider."
+      }
+    }
+  ]
+};
+
 /* ═══════════════════════════════════════════════════════════════
    TMS QUESTIONNAIRE — added 24 Sep 2026
    All new patient-facing copy lives here so it can be reviewed in
@@ -69,6 +132,7 @@ export default function TMS(){
   appendSiteName={false}
   description="FDA-cleared NeuroStar TMS therapy in Fremont, CA for treatment-resistant depression. Drug-free, no downtime, and we handle insurance approval. Book today."
   keywords="TMS therapy, TMS therapy Fremont, TMS therapy near me, NeuroStar TMS, TMS therapy for depression, treatment resistant depression"
+  schema={FAQ_SCHEMA}
   path="/tms"
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><WhatIsTMS/><HowWorks/><QuestionnaireSec/><ConsultSec/><FAQSec/><CTA/></main>);

@@ -4,6 +4,79 @@ import DoctorAvatars from "../components/DoctorAvatars";
 import { useEffect, useRef, useState } from "react";
 import SEO from '../components/SEO';
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://trivalleyclinic.com/insurance/#faq",
+  "url": "https://trivalleyclinic.com/insurance/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I know if my insurance is accepted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We verify your insurance before your first visit as a courtesy to our patients. Otherwise insurance verification is the patient's responsibility. If you have any questions specifically regarding insurance please call the member services number on the back of your insurance card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a referral to be seen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most insurance plans do not require a referral for psychiatric care, but this varies by plan. When you call to verify your insurance, we'll confirm whether a referral is needed for your specific coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is my copay or deductible for psychiatry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copays and deductibles vary by insurance. We verify your insurance before your first visit as a courtesy to our patients. Otherwise insurance verification is the patient's responsibility. If you have any questions specifically regarding insurance please call the member services number on the back of your insurance card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is telehealth covered by my insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most major insurance plans now cover telehealth psychiatric visits in California at the same rate as in-person care. We verify telehealth benefits as part of our standard insurance check."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is medical weight loss (GLP-1) covered by insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GLP-1 medications used in our program are compounded and are not covered by insurance. We can review all costs with you during your consultation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I don't have insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer self-pay options for our psychiatric services. We do not accept insurance for our wellness services however we do offer financing options. Please visit our <a href=\"https://trivalleyclinic.com/financing/\">Financing page</a> for more information."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer a sliding-scale fee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We do not offer sliding-scale fees at this time for any of our services. For our wellness services we offer financing options, please see our <a href=\"https://trivalleyclinic.com/financing/\">Financing page</a> for more information on this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does my insurance cover IV Hydration Therapy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our IV Hydration services are not covered by insurance. We offer flexible financing options through Cherry to make treatment more accessible."
+      }
+    }
+  ]
+};
+
 /* ── PHOTOS ── */
 const P = {
   clinicInside   : "/assets/inside clinic1.jpg",
@@ -86,9 +159,12 @@ export default function Insurance() {
   return (
     <main style={{ fontFamily: "'Jost', sans-serif", background: "#FDFAF6", cursor: "none", overflowX: "hidden" }}>
       <SEO
-  title="Insurance"
-  description="Insurance accepted for psychiatric and TMS services: Aetna, Blue Cross, Blue Shield, Medicare, Tricare and Alameda Alliance. Call (510) 598-4921."
+  title="Psychiatrist Covered by Insurance, Fremont CA | Tri-Valley"
+  appendSiteName={false}
+  description="Need a psychiatrist that accepts Medi-Cal or Medicare in Fremont, CA? We also take Aetna, Cigna, Kaiser & Tricare. Call (510) 598-4921 to verify coverage."
+  keywords="psychiatrist that takes Medi-Cal, psychiatrist that accepts Medicare, Medi-Cal psychiatrist, Medicare psychiatrist, Alameda Alliance psychiatrist, Tricare psychiatrist, psychiatrist that takes insurance"
   path="/insurance"
+  schema={FAQ_SCHEMA}
 />
       <style>{CSS}</style>
       <CustomCursor />

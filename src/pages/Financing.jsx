@@ -4,6 +4,53 @@ import IMAGES from "../constants/images";
 import DoctorAvatars from "../components/DoctorAvatars";
 import SEO from '../components/SEO';
 
+const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will applying for Cherry affect my credit score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cherry uses a soft credit pull for their initial application, which does not affect your credit score. Only if you proceed with certain plan types may a hard pull occur — Cherry will inform you before this happens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What services at Tri-Valley Clinic can I use Cherry for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As of now, Cherry can be used for our medical weight loss program and IV Hydration therapy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my insurance covers part of the cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cherry cannot be used alongside your insurance to cover any remaining out-of-pocket balances. It is intended for services not covered by insurance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly will I find out if I'm approved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cherry provides an approval decision in approximately 60 seconds after you submit your application."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Cherry available for psychiatry services?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Cherry financing can only be applied to our weight loss and IV hydration therapy services."
+      }
+    }
+  ]
+};
+
 function useReveal(t = 0.12) {
   const ref = useRef(null);
   const [vis, setVis] = useState(false);
@@ -52,9 +99,12 @@ export default function Financing() {
   return (
     <main style={{ fontFamily: "'Jost', sans-serif", background: "#FDFAF6", cursor: "none" }}>
       <SEO
-  title="Financing Options"
-  description="Cherry financing for medical weight loss and IV hydration therapy at Tri-Valley Clinic in Fremont, CA. A soft credit check is used to apply."
+  title="Medical Financing & Payment Plans | Tri-Valley Clinic Fremont"
+  appendSiteName={false}
+  description="Medical financing in Fremont, CA through Cherry. Apply in 60 seconds with a soft credit check and pay over 3-24 months, with 0% APR for qualified patients."
+  keywords="medical financing, patient financing, medical payment plans, medical financing Fremont CA, Cherry financing, 0% APR medical financing, pay over time for medical care"
   path="/financing"
+  schema={FAQ_SCHEMA}
 />
       <style>{CSS}</style>
       <Cursor />
