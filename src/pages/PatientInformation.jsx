@@ -283,8 +283,10 @@ export default function PatientInformation() {
           <meta name="robots" content="noindex, nofollow" />.
           Without it this page can be indexed by Google. */}
       <SEO
-        title="Patient Information"
-        description="Detailed patient information for Tri-Valley Clinic — services, insurance, pricing, and office details."
+        title="Patient Information | Tri-Valley Clinic | Fremont, CA"
+        appendSiteName={false}
+        description="Accepting new patients in Fremont, CA. Visit details for psychiatry, TMS, weight loss and IV therapy, plus insurance, payment, office hours and address."
+        keywords="Tri-Valley Clinic patient information, accepting new patients Fremont, Fremont CA clinic hours, 680 Mowry Ave Fremont clinic, patient insurance and payment, telehealth California patients"
         path="/patient-information"
       />
 

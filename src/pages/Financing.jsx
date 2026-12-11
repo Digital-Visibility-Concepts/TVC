@@ -302,39 +302,58 @@ function CherryEmbed() {
   const [ref, vis] = useReveal();
 
   useEffect(() => {
+    // Never run the Cherry loader during react-snap prerender: the injected
+    // <script id="_hw"> would be baked into the static HTML, and in a browser an
+    // element with id="_hw" shadows window._hw, so window._hw("init") would throw.
+    if (/ReactSnap/i.test(navigator.userAgent)) return;
+
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@200..900&display=swap";
     document.head.appendChild(link);
 
-    // IIFE creates window._hw queue BEFORE script loads — safe to call init immediately
-    (function(w, d, s, o, f, js, fjs) {
-      w[o] = w[o] || function() { (w[o].q = w[o].q || []).push(arguments); };
-      js = d.createElement(s);
-      fjs = d.getElementsByTagName(s)[0];
-      js.id = o; js.src = f; js.async = 1;
-      fjs.parentNode.insertBefore(js, fjs);
-    })(window, document, "script", "_hw", "https://files.withcherry.com/widgets/widget.js");
+    // A stale <script id="_hw"> (cached old HTML, StrictMode re-run, back/forward)
+    // becomes window._hw via named element access and is not callable. Drop it and
+    // define the queue function explicitly as a real property.
+    if (typeof window._hw !== "function") {
+      const stale = document.getElementById("_hw");
+      if (stale) stale.remove();
+      window._hw = function() { (window._hw.q = window._hw.q || []).push(arguments); };
+    }
+    // Queue exists BEFORE the script loads, so init can be called immediately.
+    if (!document.getElementById("_hw")) {
+      const js = document.createElement("script");
+      js.id = "_hw";
+      js.src = "https://files.withcherry.com/widgets/widget.js";
+      js.async = true;
+      const fjs = document.getElementsByTagName("script")[0];
+      if (fjs && fjs.parentNode) fjs.parentNode.insertBefore(js, fjs);
+      else document.head.appendChild(js);
+    }
 
-    window._hw("init", {
-      debug: false,
-      variables: {
-        slug: "tri-valley-clinic",
-        name: "Tri-Valley Clinic",
-        images: [37],
-        customLogo: "",
-        defaultPurchaseAmount: 1000,
-        customImage: "",
-        imageCategory: "other",
-        language: "en",
-      },
-      styles: {
-        primaryColor: "#c99862",
-        secondaryColor: "#c9986210",
-        fontFamily: "Montserrat",
-        headerFontFamily: "Montserrat",
-      },
-    }, ["hero", "calculator", "howitworks", "faq"]);
+    try {
+      window._hw("init", {
+        debug: false,
+        variables: {
+          slug: "tri-valley-clinic",
+          name: "Tri-Valley Clinic",
+          images: [37],
+          customLogo: "",
+          defaultPurchaseAmount: 1000,
+          customImage: "",
+          imageCategory: "other",
+          language: "en",
+        },
+        styles: {
+          primaryColor: "#c99862",
+          secondaryColor: "#c9986210",
+          fontFamily: "Montserrat",
+          headerFontFamily: "Montserrat",
+        },
+      }, ["hero", "calculator", "howitworks", "faq"]);
+    } catch (err) {
+      console.warn("Cherry widget failed to initialise:", err);
+    }
 
     return () => {
       const existing = document.getElementById("_hw");
