@@ -63,6 +63,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://trivalleyclinic.com/patient-information/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://trivalleyclinic.com/blog/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
