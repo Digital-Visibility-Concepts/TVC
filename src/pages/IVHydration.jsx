@@ -51,6 +51,8 @@ const FAQ_SCHEMA = {
   ]
 };
 
+const BREADCRUMB_SCHEMA = {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://trivalleyclinic.com/iv-hydration/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trivalleyclinic.com/"},{"@type":"ListItem","position":2,"name":"IV Hydration Therapy","item":"https://trivalleyclinic.com/iv-hydration/"}]};
+
 const P = { hero: "/assets/emptytabel.jpg", drGill: "/assets/Gill_Japsharan.jpg", inside: "/assets/inside clinic1.jpg", interior: "/assets/inetrioir clinic.jpg", office: "/assets/office.jpg" };
 
 function useReveal(t = 0.12) {
@@ -198,7 +200,7 @@ export default function IVHydration() {
         description="IV hydration therapy in Fremont, CA with doctor oversight. Custom IV drips for dehydration, hangovers, migraines and muscle recovery. Call (510) 598-4921."
         keywords="IV hydration therapy Fremont, IV hydration near me, IV therapy Fremont CA, IV drip near me, dehydration IV, hangover IV near me, muscle recovery IV, glutathione IV drip"
         path="/iv-hydration"
-        schema={FAQ_SCHEMA}
+        schema={[FAQ_SCHEMA, BREADCRUMB_SCHEMA]}
 />
       <style>{CSS}</style>
       <Cursor />

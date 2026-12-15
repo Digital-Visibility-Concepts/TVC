@@ -69,6 +69,8 @@ const FAQ_SCHEMA = {
   ]
 };
 
+const BREADCRUMB_SCHEMA = {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://trivalleyclinic.com/telehealth/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trivalleyclinic.com/"},{"@type":"ListItem","position":2,"name":"Telehealth Psychiatry","item":"https://trivalleyclinic.com/telehealth/"}]};
+
 const P={drGill:"/assets/dr-gill-outdoor.jpg",drGillIn:"/assets/dr J gill-inside.jpg",consult1:"/assets/indoor1.jpg"              /* ✅ clean clinic interior */,consult2:"/assets/both-doctors-clinic.jpg"  /* ✅ both doctors in clinic */,inside:"/assets/inside clinic1.jpg"};
 function useReveal(t=0.12){const ref=useRef(null);const[v,sv]=useState(false);useEffect(()=>{const el=ref.current;if(!el)return;const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){sv(true);o.unobserve(el);}},{threshold:t,rootMargin:"0px 0px -60px 0px"});o.observe(el);return()=>o.disconnect();},[t]);return[ref,v];}
 /* ⚠ z-9998/9999 is the top of the site. Nothing may render above it
@@ -82,7 +84,7 @@ export default function Telehealth(){
   description="Telehealth psychiatry across California for anxiety, depression, ADHD, bipolar and PTSD. Video visits with Dr. Gill or Dr. Gondara. Insurance accepted."
   keywords="telehealth psychiatry, telehealth psychiatrist, telehealth psychiatrist California, telepsychiatry, online ADHD psychiatrist, online psychiatrist for anxiety"
   path="/telehealth"
-  schema={FAQ_SCHEMA}
+  schema={[FAQ_SCHEMA, BREADCRUMB_SCHEMA]}
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><WhatWeTreat/><HowWorks/><CASection/><WhyCover/><FAQSec/><CTA/></main>);
 }

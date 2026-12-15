@@ -67,6 +67,8 @@ const FAQ_SCHEMA = {
   ]
 };
 
+const BREADCRUMB_SCHEMA = {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://trivalleyclinic.com/tms/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trivalleyclinic.com/"},{"@type":"ListItem","position":2,"name":"TMS Therapy","item":"https://trivalleyclinic.com/tms/"}]};
+
 /* ═══════════════════════════════════════════════════════════════
    TMS QUESTIONNAIRE — added 24 Sep 2026
    All new patient-facing copy lives here so it can be reviewed in
@@ -132,7 +134,7 @@ export default function TMS(){
   appendSiteName={false}
   description="FDA-cleared NeuroStar TMS therapy in Fremont, CA for treatment-resistant depression. Drug-free, no downtime, and we handle insurance approval. Book today."
   keywords="TMS therapy, TMS therapy Fremont, TMS therapy near me, NeuroStar TMS, TMS therapy for depression, treatment resistant depression"
-  schema={FAQ_SCHEMA}
+  schema={[FAQ_SCHEMA, BREADCRUMB_SCHEMA]}
   path="/tms"
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><WhatIsTMS/><HowWorks/><QuestionnaireSec/><ConsultSec/><RelatedArticles/><FAQSec/><CTA/></main>);

@@ -46,6 +46,8 @@ const FAQ_SCHEMA = {
   ]
 };
 
+const BREADCRUMB_SCHEMA = {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://trivalleyclinic.com/medical-weight-loss/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trivalleyclinic.com/"},{"@type":"ListItem","position":2,"name":"Medical Weight Loss","item":"https://trivalleyclinic.com/medical-weight-loss/"}]};
+
 const P={hero:"/assets/weightloss-bg.jpg",drGill:"/assets/dr-gill-white.jpg",drGillIn:"/assets/dr J gill-inside.jpg",interior:"/assets/inetrioir clinic.jpg",inside:"/assets/inside clinic1.jpg",table:"/assets/emptytabel.jpg"};
 
 function useReveal(t=0.12){const ref=useRef(null);const[v,sv]=useState(false);useEffect(()=>{const el=ref.current;if(!el)return;const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){sv(true);o.unobserve(el);}},{threshold:t,rootMargin:"0px 0px -60px 0px"});o.observe(el);return()=>o.disconnect();},[t]);return[ref,v];}
@@ -71,7 +73,7 @@ export default function WeightLoss(){
   description="Fremont weight loss clinic offering doctor-led GLP-1 injections, semaglutide and tirzepatide, with regular check-ins and dose adjustments. Free consultation."
   keywords="weight loss clinic Fremont, GLP-1 weight loss, weight loss injections, GLP-1 weight loss clinic, doctor supervised weight loss, semaglutide injections Fremont"
   path="/medical-weight-loss"
-  schema={FAQ_SCHEMA}
+  schema={[FAQ_SCHEMA, BREADCRUMB_SCHEMA]}
 />
 <style>{CSS}</style><Cursor/><Hero/><Marquee/><WhatSetsApartSection/><HowProgramWorks/><OurProgram/><EligibilitySection/><WhatAreGLP1s/><PatientReviews variant="compact" /><LeadCaptureSection/><RelatedArticles/><FAQSection/><CTA/></main>);
 }

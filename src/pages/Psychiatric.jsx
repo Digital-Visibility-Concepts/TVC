@@ -62,6 +62,8 @@ const FAQ_SCHEMA = {
   ]
 };
 
+const BREADCRUMB_SCHEMA = {"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://trivalleyclinic.com/psychiatric/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://trivalleyclinic.com/"},{"@type":"ListItem","position":2,"name":"Psychiatric Services","item":"https://trivalleyclinic.com/psychiatric/"}]};
+
 const CONDITIONS=[
   {id:"anxiety",label:"Anxiety Disorders",sub:"GAD · Social · Panic",
     desc:`Anxiety disorders are common mental health conditions that can cause ongoing feelings of worry, fear, or unease, even when there is no immediate danger present. These feelings may occur occasionally or become more persistent over time.
@@ -155,7 +157,7 @@ export default function Psychiatric(){
     <SEO
   title="Psychiatry Services in Fremont, CA"
   description="Psychiatric care in Fremont, CA: evaluations, medication management and telehealth for anxiety, depression, ADHD, PTSD, bipolar disorder and more."
-  schema={FAQ_SCHEMA}
+  schema={[FAQ_SCHEMA, BREADCRUMB_SCHEMA]}
   path="/psychiatric"
 />
 <style>{CSS}</style><Cursor/><Hero/><Mq/><CondSection/><ProcessSection/><DrSection/><PatientReviews variant="compact" /><RelatedArticles/><FAQSection/><CTA/></main>);

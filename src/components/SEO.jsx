@@ -93,9 +93,11 @@ export default function SEO({
         })}
       </script>
 
-      {schema && (
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      )}
+      {/* `schema` may be one object or an array of objects; each becomes
+          its own JSON-LD block. */}
+      {schema && (Array.isArray(schema) ? schema : [schema]).map((s, i) => (
+        <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
+      ))}
     </Helmet>
   );
 }
