@@ -73,7 +73,7 @@ export default function WeightLoss(){
   path="/medical-weight-loss"
   schema={FAQ_SCHEMA}
 />
-<style>{CSS}</style><Cursor/><Hero/><Marquee/><WhatSetsApartSection/><HowProgramWorks/><OurProgram/><EligibilitySection/><WhatAreGLP1s/><PatientReviews variant="compact" /><LeadCaptureSection/><FAQSection/><CTA/></main>);
+<style>{CSS}</style><Cursor/><Hero/><Marquee/><WhatSetsApartSection/><HowProgramWorks/><OurProgram/><EligibilitySection/><WhatAreGLP1s/><PatientReviews variant="compact" /><LeadCaptureSection/><RelatedArticles/><FAQSection/><CTA/></main>);
 }
 
 function Hero(){
@@ -522,6 +522,33 @@ function LeadCaptureSection(){
             )}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function RelatedArticles(){
+  const[ref,v]=useReveal();
+  const articles=[
+    {href:"https://trivalleyclinic.com/blog/glp-1-cost-fremont-ca/",title:"GLP-1 Cost in Fremont, CA: Tirzepatide and Semaglutide Prices per Month"},
+    {href:"https://trivalleyclinic.com/blog/glp-1-insurance-coverage-california/",title:"Does Insurance Cover GLP-1 Weight Loss Medication in California?"},
+    {href:"https://trivalleyclinic.com/blog/how-to-qualify-for-glp-1-weight-loss-treatment/",title:"How to Qualify for Physician-Supervised GLP-1 Weight Loss Treatment"}
+  ];
+  return(
+    <section className="py-24 px-5 md:px-10 bg-[#FDFAF6]">
+      <div className="mx-auto max-w-6xl">
+        <div ref={ref} className={`text-center mb-12 transition-all duration-700 ${v?"opacity-100 translate-y-0":"opacity-0 translate-y-8"}`}>
+          <div className="flex items-center justify-center gap-3 mb-5"><span className="w-12 h-px bg-[#B8925A]/50"/><Dm size={7}/><span className="w-12 h-px bg-[#B8925A]/50"/></div>
+          <h2 className="text-5xl md:text-6xl text-[#2C1A0E]" style={{fontFamily:"'Cormorant Garamond',serif",fontWeight:300}}>Related <em className="italic text-[#B8925A]">Articles</em></h2>
+        </div>
+        <ul className={`grid grid-cols-1 gap-4 ${articles.length>1?"md:grid-cols-3":"max-w-xl mx-auto"}`}>{articles.map(a=>(
+          <li key={a.href}>
+            <a href={a.href} className="group h-full flex items-start justify-between gap-4 border border-[#E8D5BE] bg-[#F5EEE4]/60 px-6 py-6 hover:border-[#B8925A]/50 hover:bg-[#F5EEE4] transition-all duration-300">
+              <span className="text-[22px] leading-snug text-[#2C1A0E] group-hover:text-[#B8925A] transition-colors duration-300" style={{fontFamily:"'Cormorant Garamond',serif",fontWeight:400}}>{a.title}</span>
+              <svg className="flex-shrink-0 mt-2 text-[#B8925A] transition-transform duration-300 group-hover:translate-x-1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </li>
+        ))}</ul>
       </div>
     </section>
   );
