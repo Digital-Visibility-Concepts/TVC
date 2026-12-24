@@ -462,7 +462,9 @@ function ConsultSec(){
 function RelatedArticles(){
   const[ref,v]=useReveal();
   const articles=[
-    {href:"https://trivalleyclinic.com/blog/tms-therapy-cost-and-insurance-coverage/",title:"TMS Therapy Cost in Fremont, CA: What to Expect & Does Insurance Cover It?"}
+    {href:"https://trivalleyclinic.com/blog/tms-therapy-cost-and-insurance-coverage/",title:"TMS Therapy Cost in Fremont, CA: What to Expect & Does Insurance Cover It?"},
+    {href:"https://trivalleyclinic.com/blog/tms-therapy-what-to-expect-during-treatment/",title:"TMS Therapy: What to Expect During Treatment"},
+    {href:"https://trivalleyclinic.com/blog/tms-therapy-a-non-drug-option-for-treatment-resistant-depression/",title:"TMS Therapy: A Non-Drug Option for Treatment-Resistant Depression"}
   ];
   return(
     <section className="py-24 px-5 md:px-10 bg-[#FDFAF6]">
@@ -471,7 +473,7 @@ function RelatedArticles(){
           <div className="flex items-center justify-center gap-3 mb-5"><span className="w-12 h-px bg-[#B8925A]/50"/><Dm size={7}/><span className="w-12 h-px bg-[#B8925A]/50"/></div>
           <h2 className="text-5xl md:text-6xl text-[#2C1A0E]" style={{fontFamily:"'Cormorant Garamond',serif",fontWeight:300}}>Related <em className="italic text-[#B8925A]">Articles</em></h2>
         </div>
-        <ul className={`grid grid-cols-1 gap-4 ${articles.length>1?"md:grid-cols-3":"max-w-xl mx-auto"}`}>{articles.map(a=>(
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">{articles.map(a=>(
           <li key={a.href}>
             <a href={a.href} className="group h-full flex items-start justify-between gap-4 border border-[#E8D5BE] bg-[#F5EEE4]/60 px-6 py-6 hover:border-[#B8925A]/50 hover:bg-[#F5EEE4] transition-all duration-300">
               <span className="text-[22px] leading-snug text-[#2C1A0E] group-hover:text-[#B8925A] transition-colors duration-300" style={{fontFamily:"'Cormorant Garamond',serif",fontWeight:400}}>{a.title}</span>
